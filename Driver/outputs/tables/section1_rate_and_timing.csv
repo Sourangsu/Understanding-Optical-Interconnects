@@ -1,0 +1,6 @@
+quantity,value,unit
+Transmitted bit rate,100.0,Gb/s
+Bits per symbol,2.0,bits/symbol
+Symbol rate,50.0,Gbaud
+Unit interval,20.0,ps
+Nyquist signaling reference,25.0,GHz

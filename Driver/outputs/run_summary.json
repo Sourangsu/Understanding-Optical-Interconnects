@@ -1,0 +1,630 @@
+{
+  "article": "Understanding Optical Interconnects: Drivers and the Electrical-to-Optical Interface",
+  "article_number": 3,
+  "runtime_versions": {
+    "python": "3.12.7",
+    "numpy": "1.26.4",
+    "matplotlib": "3.9.2",
+    "ipython": "8.27.0",
+    "ipykernel": "6.28.0"
+  },
+  "parameters": {
+    "transmitted_bit_rate_bps": 100000000000.0,
+    "input_differential_levels_v": [
+      -0.3,
+      -0.1,
+      0.1,
+      0.3
+    ],
+    "input_common_mode_v": 0.8,
+    "effective_bias_v": 0.6,
+    "effective_v_pi_v": 1.2,
+    "original_gain": 2.0,
+    "reduced_gain": 1.0,
+    "target_normalized_powers": [
+      0.0,
+      0.3333333333333333,
+      0.6666666666666666,
+      1.0
+    ],
+    "symbol_probabilities": [
+      0.25,
+      0.25,
+      0.25,
+      0.25
+    ],
+    "illustrative_common_mode_shift_v": 0.4,
+    "illustrative_differential_scale": 1.5,
+    "illustrative_swing_window_vppd": [
+      0.4,
+      0.8
+    ],
+    "illustrative_common_mode_window_v": [
+      0.7,
+      0.9
+    ],
+    "curve_samples": 1001
+  },
+  "section1": {
+    "rate_and_timing": [
+      {
+        "quantity": "Transmitted bit rate",
+        "value": 100.0,
+        "unit": "Gb/s"
+      },
+      {
+        "quantity": "Bits per symbol",
+        "value": 2.0,
+        "unit": "bits/symbol"
+      },
+      {
+        "quantity": "Symbol rate",
+        "value": 50.0,
+        "unit": "Gbaud"
+      },
+      {
+        "quantity": "Unit interval",
+        "value": 20.0,
+        "unit": "ps"
+      },
+      {
+        "quantity": "Nyquist signaling reference",
+        "value": 25.0,
+        "unit": "GHz"
+      }
+    ],
+    "baseline_pin_voltages": [
+      {
+        "level": 1,
+        "differential_v": -0.3,
+        "v_plus_v": 0.65,
+        "v_minus_v": 0.9500000000000001,
+        "common_mode_v": 0.8
+      },
+      {
+        "level": 2,
+        "differential_v": -0.1,
+        "v_plus_v": 0.75,
+        "v_minus_v": 0.8500000000000001,
+        "common_mode_v": 0.8
+      },
+      {
+        "level": 3,
+        "differential_v": 0.1,
+        "v_plus_v": 0.8500000000000001,
+        "v_minus_v": 0.75,
+        "common_mode_v": 0.8
+      },
+      {
+        "level": 4,
+        "differential_v": 0.3,
+        "v_plus_v": 0.9500000000000001,
+        "v_minus_v": 0.65,
+        "common_mode_v": 0.8
+      }
+    ],
+    "signal_variations": [
+      {
+        "case": "Baseline",
+        "level": 1,
+        "differential_v": -0.3,
+        "v_plus_v": 0.65,
+        "v_minus_v": 0.9500000000000001,
+        "common_mode_v": 0.8
+      },
+      {
+        "case": "Baseline",
+        "level": 2,
+        "differential_v": -0.1,
+        "v_plus_v": 0.75,
+        "v_minus_v": 0.8500000000000001,
+        "common_mode_v": 0.8
+      },
+      {
+        "case": "Baseline",
+        "level": 3,
+        "differential_v": 0.1,
+        "v_plus_v": 0.8500000000000001,
+        "v_minus_v": 0.75,
+        "common_mode_v": 0.8
+      },
+      {
+        "case": "Baseline",
+        "level": 4,
+        "differential_v": 0.3,
+        "v_plus_v": 0.9500000000000001,
+        "v_minus_v": 0.65,
+        "common_mode_v": 0.8
+      },
+      {
+        "case": "Common-mode shift",
+        "level": 1,
+        "differential_v": -0.3,
+        "v_plus_v": 1.0500000000000003,
+        "v_minus_v": 1.35,
+        "common_mode_v": 1.2000000000000002
+      },
+      {
+        "case": "Common-mode shift",
+        "level": 2,
+        "differential_v": -0.1,
+        "v_plus_v": 1.1500000000000001,
+        "v_minus_v": 1.2500000000000002,
+        "common_mode_v": 1.2000000000000002
+      },
+      {
+        "case": "Common-mode shift",
+        "level": 3,
+        "differential_v": 0.1,
+        "v_plus_v": 1.2500000000000002,
+        "v_minus_v": 1.1500000000000001,
+        "common_mode_v": 1.2000000000000002
+      },
+      {
+        "case": "Common-mode shift",
+        "level": 4,
+        "differential_v": 0.3,
+        "v_plus_v": 1.35,
+        "v_minus_v": 1.0500000000000003,
+        "common_mode_v": 1.2000000000000002
+      },
+      {
+        "case": "Larger differential swing",
+        "level": 1,
+        "differential_v": -0.44999999999999996,
+        "v_plus_v": 0.5750000000000001,
+        "v_minus_v": 1.025,
+        "common_mode_v": 0.8
+      },
+      {
+        "case": "Larger differential swing",
+        "level": 2,
+        "differential_v": -0.15000000000000002,
+        "v_plus_v": 0.7250000000000001,
+        "v_minus_v": 0.875,
+        "common_mode_v": 0.8
+      },
+      {
+        "case": "Larger differential swing",
+        "level": 3,
+        "differential_v": 0.15000000000000002,
+        "v_plus_v": 0.875,
+        "v_minus_v": 0.7250000000000001,
+        "common_mode_v": 0.8
+      },
+      {
+        "case": "Larger differential swing",
+        "level": 4,
+        "differential_v": 0.44999999999999996,
+        "v_plus_v": 1.025,
+        "v_minus_v": 0.5750000000000001,
+        "common_mode_v": 0.8
+      }
+    ],
+    "illustrative_window_checks": [
+      {
+        "case": "Baseline",
+        "differential_swing_vppd": 0.6,
+        "common_mode_v": 0.8,
+        "swing_within_illustrative_window": true,
+        "common_mode_within_illustrative_window": true
+      },
+      {
+        "case": "Common-mode shift",
+        "differential_swing_vppd": 0.6,
+        "common_mode_v": 1.2000000000000002,
+        "swing_within_illustrative_window": true,
+        "common_mode_within_illustrative_window": false
+      },
+      {
+        "case": "Larger differential swing",
+        "differential_swing_vppd": 0.8999999999999999,
+        "common_mode_v": 0.8,
+        "swing_within_illustrative_window": false,
+        "common_mode_within_illustrative_window": true
+      }
+    ]
+  },
+  "section2": {
+    "mapping": [
+      {
+        "level": 1,
+        "input_differential_v": -0.3,
+        "gain": 2.0,
+        "scaled_signal_v": -0.6,
+        "effective_bias_v": 0.6,
+        "effective_control_v": 0.0,
+        "normalized_control": 0.0
+      },
+      {
+        "level": 2,
+        "input_differential_v": -0.1,
+        "gain": 2.0,
+        "scaled_signal_v": -0.2,
+        "effective_bias_v": 0.6,
+        "effective_control_v": 0.39999999999999997,
+        "normalized_control": 0.3333333333333333
+      },
+      {
+        "level": 3,
+        "input_differential_v": 0.1,
+        "gain": 2.0,
+        "scaled_signal_v": 0.2,
+        "effective_bias_v": 0.6,
+        "effective_control_v": 0.8,
+        "normalized_control": 0.6666666666666667
+      },
+      {
+        "level": 4,
+        "input_differential_v": 0.3,
+        "gain": 2.0,
+        "scaled_signal_v": 0.6,
+        "effective_bias_v": 0.6,
+        "effective_control_v": 1.2,
+        "normalized_control": 1.0
+      }
+    ],
+    "summary": [
+      {
+        "quantity": "Effective control excursion",
+        "value": 1.2,
+        "unit": "V"
+      },
+      {
+        "quantity": "Control interval midpoint",
+        "value": 0.6,
+        "unit": "V"
+      },
+      {
+        "quantity": "Effective bias coordinate",
+        "value": 0.6,
+        "unit": "V"
+      },
+      {
+        "quantity": "Half-wave voltage in this coordinate",
+        "value": 1.2,
+        "unit": "V"
+      }
+    ]
+  },
+  "section3": {
+    "name": "Original swing",
+    "voltage_v": [
+      0.0,
+      0.39999999999999997,
+      0.8,
+      1.2
+    ],
+    "normalized_voltage": [
+      0.0,
+      0.3333333333333333,
+      0.6666666666666667,
+      1.0
+    ],
+    "power": [
+      0.0,
+      0.25,
+      0.7500000000000001,
+      1.0
+    ],
+    "gaps": [
+      0.25,
+      0.5000000000000001,
+      0.2499999999999999
+    ],
+    "voltage_span_v": 1.2,
+    "outer_span": 1.0,
+    "full_power_span": 1.0,
+    "minimum_gap": 0.2499999999999999,
+    "mean_power": 0.5,
+    "on_selected_branch": true,
+    "monotonically_increasing_power": true
+  },
+  "section4": {
+    "reduced_swing": {
+      "name": "Reduced swing",
+      "voltage_v": [
+        0.3,
+        0.5,
+        0.7,
+        0.8999999999999999
+      ],
+      "normalized_voltage": [
+        0.25,
+        0.4166666666666667,
+        0.5833333333333334,
+        0.75
+      ],
+      "power": [
+        0.14644660940672624,
+        0.37059047744873963,
+        0.6294095225512604,
+        0.8535533905932735
+      ],
+      "gaps": [
+        0.2241438680420134,
+        0.25881904510252074,
+        0.22414386804201314
+      ],
+      "voltage_span_v": 0.5999999999999999,
+      "outer_span": 0.7071067811865472,
+      "full_power_span": 0.7071067811865472,
+      "minimum_gap": 0.22414386804201314,
+      "mean_power": 0.49999999999999994,
+      "on_selected_branch": true,
+      "monotonically_increasing_power": true
+    },
+    "predistorted": {
+      "name": "Pre-distorted full swing",
+      "voltage_v": [
+        0.0,
+        0.4701918624367287,
+        0.7298081375632712,
+        1.2
+      ],
+      "normalized_voltage": [
+        0.0,
+        0.3918265520306073,
+        0.6081734479693928,
+        1.0
+      ],
+      "power": [
+        0.0,
+        0.3333333333333333,
+        0.6666666666666666,
+        1.0
+      ],
+      "gaps": [
+        0.3333333333333333,
+        0.3333333333333333,
+        0.33333333333333337
+      ],
+      "voltage_span_v": 1.2,
+      "outer_span": 1.0,
+      "full_power_span": 1.0,
+      "minimum_gap": 0.3333333333333333,
+      "mean_power": 0.49999999999999994,
+      "on_selected_branch": true,
+      "monotonically_increasing_power": true
+    },
+    "swing_metrics": [
+      {
+        "case": "Original swing",
+        "voltage_excursion_v": 1.2,
+        "lower_gap": 0.25,
+        "middle_gap": 0.5000000000000001,
+        "upper_gap": 0.2499999999999999,
+        "normalized_outer_span": 1.0,
+        "middle_to_lower_gap_ratio": 2.0000000000000004,
+        "middle_to_upper_gap_ratio": 2.0000000000000013,
+        "middle_excess_over_lower_percent": 100.00000000000004
+      },
+      {
+        "case": "Reduced swing",
+        "voltage_excursion_v": 0.5999999999999999,
+        "lower_gap": 0.2241438680420134,
+        "middle_gap": 0.25881904510252074,
+        "upper_gap": 0.22414386804201314,
+        "normalized_outer_span": 0.7071067811865472,
+        "middle_to_lower_gap_ratio": 1.1547005383792515,
+        "middle_to_upper_gap_ratio": 1.1547005383792526,
+        "middle_excess_over_lower_percent": 15.470053837925146
+      }
+    ],
+    "inverse_results": [
+      {
+        "level": 1,
+        "target_normalized_power": 0.0,
+        "required_effective_control_v": 0.0,
+        "normalized_control": 0.0,
+        "forward_evaluated_power": 0.0,
+        "forward_minus_target": 0.0
+      },
+      {
+        "level": 2,
+        "target_normalized_power": 0.3333333333333333,
+        "required_effective_control_v": 0.4701918624367287,
+        "normalized_control": 0.3918265520306073,
+        "forward_evaluated_power": 0.3333333333333333,
+        "forward_minus_target": 0.0
+      },
+      {
+        "level": 3,
+        "target_normalized_power": 0.6666666666666666,
+        "required_effective_control_v": 0.7298081375632712,
+        "normalized_control": 0.6081734479693928,
+        "forward_evaluated_power": 0.6666666666666666,
+        "forward_minus_target": 0.0
+      },
+      {
+        "level": 4,
+        "target_normalized_power": 1.0,
+        "required_effective_control_v": 1.2,
+        "normalized_control": 1.0,
+        "forward_evaluated_power": 1.0,
+        "forward_minus_target": 0.0
+      }
+    ],
+    "maximum_inverse_forward_error": 0.0,
+    "table4": [
+      {
+        "case": "Original swing",
+        "effective_control_1_v": 0.0,
+        "effective_control_2_v": 0.39999999999999997,
+        "effective_control_3_v": 0.8,
+        "effective_control_4_v": 1.2,
+        "normalized_power_1": 0.0,
+        "normalized_power_2": 0.25,
+        "normalized_power_3": 0.7500000000000001,
+        "normalized_power_4": 1.0
+      },
+      {
+        "case": "Reduced swing",
+        "effective_control_1_v": 0.3,
+        "effective_control_2_v": 0.5,
+        "effective_control_3_v": 0.7,
+        "effective_control_4_v": 0.8999999999999999,
+        "normalized_power_1": 0.14644660940672624,
+        "normalized_power_2": 0.37059047744873963,
+        "normalized_power_3": 0.6294095225512604,
+        "normalized_power_4": 0.8535533905932735
+      },
+      {
+        "case": "Pre-distorted full swing",
+        "effective_control_1_v": 0.0,
+        "effective_control_2_v": 0.4701918624367287,
+        "effective_control_3_v": 0.7298081375632712,
+        "effective_control_4_v": 1.2,
+        "normalized_power_1": 0.0,
+        "normalized_power_2": 0.3333333333333333,
+        "normalized_power_3": 0.6666666666666666,
+        "normalized_power_4": 1.0
+      }
+    ]
+  },
+  "section5": {
+    "static_comparison": [
+      {
+        "case": "Original swing",
+        "effective_voltage_span_v": 1.2,
+        "lower_gap": 0.25,
+        "middle_gap": 0.5000000000000001,
+        "upper_gap": 0.2499999999999999,
+        "minimum_nominal_gap": 0.2499999999999999,
+        "normalized_outer_span": 1.0,
+        "mean_normalized_power": 0.5,
+        "on_selected_increasing_branch": true
+      },
+      {
+        "case": "Reduced swing",
+        "effective_voltage_span_v": 0.5999999999999999,
+        "lower_gap": 0.2241438680420134,
+        "middle_gap": 0.25881904510252074,
+        "upper_gap": 0.22414386804201314,
+        "minimum_nominal_gap": 0.22414386804201314,
+        "normalized_outer_span": 0.7071067811865472,
+        "mean_normalized_power": 0.49999999999999994,
+        "on_selected_increasing_branch": true
+      },
+      {
+        "case": "Pre-distorted full swing",
+        "effective_voltage_span_v": 1.2,
+        "lower_gap": 0.3333333333333333,
+        "middle_gap": 0.3333333333333333,
+        "upper_gap": 0.33333333333333337,
+        "minimum_nominal_gap": 0.3333333333333333,
+        "normalized_outer_span": 1.0,
+        "mean_normalized_power": 0.49999999999999994,
+        "on_selected_increasing_branch": true
+      }
+    ],
+    "table5_observations_and_checks": [
+      {
+        "observed_pattern": "Uneven nominal optical levels",
+        "useful_next_checks": "Compare intended level settings, electrical input and output levels, modulator bias, and the measured transfer curve. Account for deliberate predistortion."
+      },
+      {
+        "observed_pattern": "Nominal levels look reasonable, but the high-speed eye degrades",
+        "useful_next_checks": "Examine transitions, bandwidth, reflections, noise, and timing, including the measurement response. A controlled baud-rate change can provide another clue."
+      },
+      {
+        "observed_pattern": "Delivered swing changes with the load or fixture",
+        "useful_next_checks": "Verify the termination, probe loading, fixture response, and measurement location."
+      },
+      {
+        "observed_pattern": "Levels drift as temperature changes",
+        "useful_next_checks": "Track electrical levels, modulator bias, optical input power, and temperature together."
+      }
+    ],
+    "controlled_change_guide": [
+      {
+        "controlled_change": "Change SerDes pre-emphasis",
+        "area_to_investigate": "Upstream electrical path and delivered driver-input waveform",
+        "additional_evidence": "Compare the input at a consistent reference plane, with load and calibrated measurement response recorded."
+      },
+      {
+        "controlled_change": "Change driver swing",
+        "area_to_investigate": "Driver/load interaction and the sampled optical transfer range",
+        "additional_evidence": "Measure delivered electrical levels and optical levels together; the change also selects a different part of the MZM transfer."
+      },
+      {
+        "controlled_change": "Change modulator bias",
+        "area_to_investigate": "Optical operating point and static transfer response",
+        "additional_evidence": "Monitor electrical drive and optical input power so a changing optical result is not attributed to bias alone."
+      },
+      {
+        "controlled_change": "Change wavelength or temperature",
+        "area_to_investigate": "Optical response and thermal sensitivity",
+        "additional_evidence": "Track electrical levels, optical input power, and bias; several parts of the transmitter may respond."
+      }
+    ],
+    "power_measurement_records": [
+      {
+        "quantity": "Measured driver electrical supply power",
+        "value_w": null,
+        "status": "Not supplied",
+        "notes": ""
+      },
+      {
+        "quantity": "Measured incident optical power",
+        "value_w": null,
+        "status": "Not supplied",
+        "notes": ""
+      }
+    ]
+  },
+  "verification": {
+    "structural_checks": "passed",
+    "quadrature_symmetric_cases_checked": 3,
+    "article_default_parameters": true,
+    "article_default_checks": "passed",
+    "inverse_forward_check": "passed"
+  },
+  "model_scope": "Static ideal balanced lossless MZM with constant optical input and linear phase versus effective voltage.",
+  "not_predicted": [
+    "Physical pin/electrode voltages without the device drive convention",
+    "Loaded dynamic waveform, eye opening, or sufficient bandwidth",
+    "Noise, BER, TDECQ, or interface compliance",
+    "Hardware electrical supply consumption or power saving",
+    "Practical extinction ratio, insertion loss, or temperature drift"
+  ],
+  "generated_figures": [
+    "section3_ideal_mzm_mapping.png",
+    "section3_ideal_mzm_mapping.svg",
+    "section4_bias_and_swing.png",
+    "section4_bias_and_swing.svg"
+  ],
+  "generated_csv_tables": [
+    "section1_rate_and_timing.csv",
+    "section1_pin_voltages.csv",
+    "section1_signal_variations.csv",
+    "section1_illustrative_window_checks.csv",
+    "section2_driver_mapping.csv",
+    "section2_driver_summary.csv",
+    "section3_optical_levels.csv",
+    "section3_optical_gaps.csv",
+    "ideal_mzm_transfer_curve.csv",
+    "section4_original_and_reduced_levels.csv",
+    "section4_original_and_reduced_gaps.csv",
+    "section4_swing_metrics.csv",
+    "section4_inverse_predistortion.csv",
+    "section4_predistortion_steps.csv",
+    "table_04_three_drive_choices.csv",
+    "section5_static_comparison.csv",
+    "table_05_observations_and_checks.csv",
+    "section5_controlled_change_guide.csv",
+    "section5_power_measurement_records.csv"
+  ],
+  "figure_data_sources": {
+    "section3_ideal_mzm_mapping": [
+      "ideal_mzm_transfer_curve.csv",
+      "section3_optical_levels.csv",
+      "section3_optical_gaps.csv"
+    ],
+    "section4_bias_and_swing": [
+      "ideal_mzm_transfer_curve.csv",
+      "section4_original_and_reduced_levels.csv",
+      "section4_original_and_reduced_gaps.csv"
+    ]
+  }
+}

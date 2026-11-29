@@ -1,0 +1,4 @@
+adjacent_pair,lower_level,upper_level,normalized_power_difference
+Lower,1,2,0.25
+Middle,2,3,0.5000000000000001
+Upper,3,4,0.2499999999999999

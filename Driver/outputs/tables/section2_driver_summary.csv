@@ -1,0 +1,5 @@
+quantity,value,unit
+Effective control excursion,1.2,V
+Control interval midpoint,0.6,V
+Effective bias coordinate,0.6,V
+Half-wave voltage in this coordinate,1.2,V

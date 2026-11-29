@@ -1,0 +1,4 @@
+case,differential_swing_vppd,common_mode_v,swing_within_illustrative_window,common_mode_within_illustrative_window
+Baseline,0.6,0.8,True,True
+Common-mode shift,0.6,1.2000000000000002,True,False
+Larger differential swing,0.8999999999999999,0.8,False,True

@@ -1,0 +1,4 @@
+case,effective_control_1_v,effective_control_2_v,effective_control_3_v,effective_control_4_v,normalized_power_1,normalized_power_2,normalized_power_3,normalized_power_4
+Original swing,0.0,0.39999999999999997,0.8,1.2,0.0,0.25,0.7500000000000001,1.0
+Reduced swing,0.3,0.5,0.7,0.8999999999999999,0.14644660940672624,0.37059047744873963,0.6294095225512604,0.8535533905932735
+Pre-distorted full swing,0.0,0.4701918624367287,0.7298081375632712,1.2,0.0,0.3333333333333333,0.6666666666666666,1.0

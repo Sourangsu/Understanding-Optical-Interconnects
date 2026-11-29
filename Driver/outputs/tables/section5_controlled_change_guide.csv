@@ -1,0 +1,5 @@
+controlled_change,area_to_investigate,additional_evidence
+Change SerDes pre-emphasis,Upstream electrical path and delivered driver-input waveform,"Compare the input at a consistent reference plane, with load and calibrated measurement response recorded."
+Change driver swing,Driver/load interaction and the sampled optical transfer range,Measure delivered electrical levels and optical levels together; the change also selects a different part of the MZM transfer.
+Change modulator bias,Optical operating point and static transfer response,Monitor electrical drive and optical input power so a changing optical result is not attributed to bias alone.
+Change wavelength or temperature,Optical response and thermal sensitivity,"Track electrical levels, optical input power, and bias; several parts of the transmitter may respond."

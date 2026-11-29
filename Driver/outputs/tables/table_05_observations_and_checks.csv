@@ -1,0 +1,5 @@
+observed_pattern,useful_next_checks
+Uneven nominal optical levels,"Compare intended level settings, electrical input and output levels, modulator bias, and the measured transfer curve. Account for deliberate predistortion."
+"Nominal levels look reasonable, but the high-speed eye degrades","Examine transitions, bandwidth, reflections, noise, and timing, including the measurement response. A controlled baud-rate change can provide another clue."
+Delivered swing changes with the load or fixture,"Verify the termination, probe loading, fixture response, and measurement location."
+Levels drift as temperature changes,"Track electrical levels, modulator bias, optical input power, and temperature together."

@@ -1,0 +1,7 @@
+case,adjacent_pair,normalized_power_difference
+Original swing,Lower,0.25
+Original swing,Middle,0.5000000000000001
+Original swing,Upper,0.2499999999999999
+Reduced swing,Lower,0.2241438680420134
+Reduced swing,Middle,0.25881904510252074
+Reduced swing,Upper,0.22414386804201314
