@@ -1,0 +1,56 @@
+{
+  "parameters": {
+    "message": "Happy New Year 2027!",
+    "symbol_rate_Hz": 50000000000.0,
+    "sps": 32,
+    "driver_bandwidth_Hz": 40000000000.0,
+    "receiver_bandwidth_Hz": 40000000000.0,
+    "laser_power_W": 0.001,
+    "mzm_bias_V": 0.6,
+    "mzm_Vpi_V": 1.2,
+    "voltage_levels_V": [
+      -0.3,
+      -0.1,
+      0.1,
+      0.3
+    ],
+    "path_loss_dB": 3.0,
+    "propagation_delay_s": 2e-09,
+    "responsivity_A_per_W": 0.8,
+    "receiver_noise_rms_A": 2e-06,
+    "sample_phase_UI": 0.85,
+    "n_guard": 64,
+    "n_training": 2048,
+    "n_test": 4096,
+    "seed": 2027,
+    "sample_phase_samples": 27,
+    "actual_sample_phase_UI": 0.84375,
+    "sample_rate_Hz": 1600000000000.0,
+    "delay_samples": 3200,
+    "actual_propagation_delay_s": 2e-09
+  },
+  "baseline": {
+    "transmitted_text": "Happy New Year 2027!",
+    "received_text": "Happy New Year 2027!",
+    "payload_bits": 160,
+    "payload_symbols": 80,
+    "payload_bit_errors": 0,
+    "test_symbols": 4096,
+    "test_bits": 8192,
+    "test_symbol_errors": 0,
+    "test_bit_errors": 0,
+    "actual_sample_phase_UI": 0.84375
+  },
+  "stress": {
+    "transmitted_text": "Happy New Year 2027!",
+    "received_text": "E4\u0010\u0010\u001a4\u0002\ufffd\u00174\u000f}t\u0013t\u0001P\u0001W4",
+    "payload_bits": 160,
+    "payload_symbols": 80,
+    "payload_bit_errors": 56,
+    "test_symbols": 4096,
+    "test_bits": 8192,
+    "test_symbol_errors": 2346,
+    "test_bit_errors": 2806,
+    "actual_sample_phase_UI": 0.84375
+  }
+}
