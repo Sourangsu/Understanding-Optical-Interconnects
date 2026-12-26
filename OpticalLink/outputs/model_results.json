@@ -1,6 +1,6 @@
 {
   "parameters": {
-    "message": "Happy New Year 2027!",
+    "message": "Optical Interconnects!!",
     "symbol_rate_Hz": 50000000000.0,
     "sps": 32,
     "driver_bandwidth_Hz": 40000000000.0,
@@ -30,10 +30,10 @@
     "actual_propagation_delay_s": 2e-09
   },
   "baseline": {
-    "transmitted_text": "Happy New Year 2027!",
-    "received_text": "Happy New Year 2027!",
-    "payload_bits": 160,
-    "payload_symbols": 80,
+    "transmitted_text": "Optical Interconnects!!",
+    "received_text": "Optical Interconnects!!",
+    "payload_bits": 184,
+    "payload_symbols": 92,
     "payload_bit_errors": 0,
     "test_symbols": 4096,
     "test_bits": 8192,
@@ -42,15 +42,15 @@
     "actual_sample_phase_UI": 0.84375
   },
   "stress": {
-    "transmitted_text": "Happy New Year 2027!",
-    "received_text": "E4\u0010\u0010\u001a4\u0002\ufffd\u00174\u000f}t\u0013t\u0001P\u0001W4",
-    "payload_bits": 160,
-    "payload_symbols": 80,
-    "payload_bit_errors": 56,
+    "transmitted_text": "Optical Interconnects!!",
+    "received_text": "C\ufffd\u0014:ut9\u0014\u0007z\ufffd=\u0013\ufffdz\uaaad5t\u00114\u0014",
+    "payload_bits": 184,
+    "payload_symbols": 92,
+    "payload_bit_errors": 64,
     "test_symbols": 4096,
     "test_bits": 8192,
-    "test_symbol_errors": 2346,
-    "test_bit_errors": 2806,
+    "test_symbol_errors": 2358,
+    "test_bit_errors": 2805,
     "actual_sample_phase_UI": 0.84375
   }
 }
