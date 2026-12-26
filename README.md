@@ -1,32 +1,64 @@
-# SerDes and the electrical channel
+# Understanding Optical Interconnects
 
-One Jupyter notebook reproduces the calculations and numerical plots supporting
-*Understanding Optical Interconnects: SerDes and the Electrical Channel*.
+These Jupyter notebooks accompany the *Understanding Optical Interconnects* article series. They explore how a transmitter modulates light to carry data and how a receiver recovers the original bits.
+
+The starting point is a simple end-to-end PAM4 link. The other notebooks take a closer look at individual stages, from how the electrical channel distorts a waveform to how the modulator turns four drive voltages into four optical power levels.
+
+## Start with a message
+
+[**Send your own message through a PAM4 optical link**](OpticalLink/PAM4_Optical_Link.ipynb)
+
+Type a short message and follow it from bits to driver voltage, optical power, photodiode current and back to text. The animation builds the eye diagram from the received waveform as the message arrives.
+
+[![A simulated optical link showing the transmitted optical power, the receiver eye and the decoded message](OpticalLink/outputs/PAM4_Optical_Link.gif)](OpticalLink/PAM4_Optical_Link.ipynb)
+
+This is the **starting model** for the series. It uses four-level pulse amplitude modulation (PAM4) at 50 Gbaud, or 100 Gb/s before overhead. Each symbol carries two bits and lasts just **20 ps**.
+
+For a first pass, I start with four ideal voltage levels, give the driver and receiver a simple bandwidth limit, and represent the optical path by loss and delay. The receiver knows when to sample and learns its decision thresholds from a training sequence.
+
+## Look more closely at each block
+
+The individual notebooks explore assumptions that the starting model makes. Each runs independently, so you can follow the article series in order or start with the part of the link that interests you.
+
+| Study | What the starting model assumes | What the study investigates |
+| --- | --- | --- |
+| [SerDes and the electrical channel](SerDes/SerDes_and_Electrical_Channel.ipynb) | The intended voltage levels are already available at the driver input. | How much of the previous symbol is still present when the next one arrives? How do channel loss, noise and equalization affect the receiver’s decisions? |
+| [Drivers and the electrical-to-optical interface](Driver/Drivers_and_Electrical_to_Optical_Interface.ipynb) | The drive voltages and Mach–Zehnder modulator bias are already chosen. | How do the voltages at the electrical pins translate into optical power? Why can equally spaced voltages produce unevenly spaced optical levels? |
+
+### One experiment that connects the notebooks
+
+The Driver notebook asks where the optical power settles when a voltage is held constant. In the link notebook, the receiver samples 27/32 of the way through each 20 ps symbol, about **16.9 ps** after the symbol boundary. How much does the previous symbol still influence that sample?
+
+In Section 6 of the link notebook, I reduce the driver and receiver bandwidths from 40 GHz to 12 GHz. The four drive voltages, modulator bias and optical path loss stay the same. Compare the [static transfer curve](OpticalLink/outputs/mzm_transfer.png) with the [two receiver eye diagrams](OpticalLink/outputs/receiver_eye_comparison.png). The static curve is unchanged, yet the eye openings shrink as successive symbols interfere.
+
+As the series grows, I’ll keep this simple link as a reference. For each new block, I want to send the same message again, change one assumption and see whether it changes a decision at the receiver.
 
 ## Run locally
 
-1. Save the notebook in a writable folder, or extract this package.
-2. Open it in your existing Jupyter environment with a Python kernel.
-3. Use **Restart Kernel and Run All Cells**.
-4. Check inline plots and the automatically created `outputs/` folder.
-
-The standalone notebook does not require any original PDF, DOCX, image, or section notebook.
-It does not download data or install packages while running.
-
-For a new environment:
+From the root of a downloaded or cloned copy of this repository, run the following commands in your Python environment.
 
 ```bash
 python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
-Inside an existing notebook environment, `%pip install numpy matplotlib` installs the required
-numerical libraries into the active kernel. Numba is optional (`%pip install numba`); without it,
-the same DFE algorithm runs in pure Python. No fixed run-time estimate is assumed.
+Open a notebook and select **Kernel → Restart Kernel and Run All Cells**. Each notebook writes to `outputs/` in its working directory. Run each from its own folder to keep results separate.
 
-## Outputs
+For the PAM4 link, type a line of text at **Message to send** and press Enter. Compare the transmitted and recovered text in Section 4, the eye diagrams in Section 6 and the animation in Section 8.
 
-- `figures/`: four numerical plots, each in PNG and SVG format.
-- `tables/`: CSV calculations, histogram bins, frequency-response profiles, and BER counts.
-- `run_summary.json`: parameters, results, file list, and baseline verification.
-- `runtime_versions.json`: actual versions used for this run.
+<details>
+<summary>Run options and exported files</summary>
+
+- Set `RUN_ANIMATION = False` in the first cell to skip media export. For unattended runs, set the `OPTICAL_LINK_MESSAGE` environment variable before launching Jupyter.
+- After Section 4, run `simulate_link({"message": "Another test"})["metrics"]` in a new cell to try another message without writing files.
+- The optical link exports [waveforms](OpticalLink/outputs/payload_waveforms.png), [model results](OpticalLink/outputs/model_results.json), a [GIF](OpticalLink/outputs/PAM4_Optical_Link.gif) and a [poster](OpticalLink/outputs/PAM4_Optical_Link_Poster.png). For [MP4 export](OpticalLink/outputs/PAM4_Optical_Link.mp4), install FFmpeg with libx264 support and add it to your PATH.
+- The message is encoded as UTF-8. Font availability affects which characters appear in the animation. Your message is saved in the notebook outputs and exported files, so check them before sharing.
+- The SerDes and Driver notebooks export figures, CSV tables, run summaries and package versions. Numba is optional for the SerDes equalizer.
+
+</details>
+
+## Interpreting the results
+
+The parameters are illustrative. The animated eye uses only your message, while the bandwidth comparison uses a separate sequence of 4,096 PAM4 symbols. Even if all 8,192 test bits are recovered correctly, that short run cannot establish the bit error rate of a physical link.
+
+[MIT License](LICENSE)
