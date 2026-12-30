@@ -10,7 +10,11 @@ The starting point is a simple end-to-end PAM4 link. The other notebooks take a 
 
 Type a short message and follow it from bits to driver voltage, optical power, photodiode current and back to text. The animation builds the eye diagram from the received waveform as the message arrives.
 
-[![A simulated optical link showing the transmitted optical power, the receiver eye and the decoded message](OpticalLink/outputs/PAM4_Optical_Link.gif)](OpticalLink/PAM4_Optical_Link.ipynb)
+<p align="center">
+  <a href="OpticalLink/PAM4_Optical_Link.ipynb">
+    <img src="OpticalLink/outputs/PAM4_Optical_Link.gif" alt="A simulated optical link showing the transmitted optical power, the receiver eye and the decoded message">
+  </a>
+</p>
 
 This is the **starting model** for the series. It uses four-level pulse amplitude modulation (PAM4) at 50 Gbaud, or 100 Gb/s before overhead. Each symbol carries two bits and lasts just **20 ps**.
 
