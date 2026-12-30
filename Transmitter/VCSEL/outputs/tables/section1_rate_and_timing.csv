@@ -1,0 +1,2 @@
+bit_rate_gbps,bits_per_symbol,symbol_rate_gbd,ui_ps,nyquist_ghz
+100.0,2,50.0,20.0,25.0

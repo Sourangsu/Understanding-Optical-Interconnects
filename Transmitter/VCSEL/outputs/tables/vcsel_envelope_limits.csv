@@ -1,0 +1,13 @@
+nearest_k_mw,peak_limit_ma,crossing_c,status
+0.0,8.0,54.92696532479258,zero margin
+0.0,8.5,62.85789822048122,zero margin
+0.0,9.0,,below limit throughout
+0.05,8.0,53.050586975547546,zero margin
+0.05,8.5,60.84097726166942,zero margin
+0.05,9.0,,below limit throughout
+0.1,8.0,51.180896598249994,zero margin
+0.1,8.5,58.83204767770395,zero margin
+0.1,9.0,,below limit throughout
+0.15,8.0,49.317872211863914,zero margin
+0.15,8.5,56.83107216632067,zero margin
+0.15,9.0,63.49676308486908,zero margin

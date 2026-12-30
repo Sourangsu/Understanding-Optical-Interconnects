@@ -1,0 +1,3 @@
+case,top_reflectivity,bottom_reflectivity,internal_survival,retained_fraction,loss_percent,required_power_factor,increase_percent,balanced_factor
+Baseline,0.995,0.999,0.998,0.99201699,0.7983010000000013,1.0080472512875007,0.8047251287500723,1.0
+Lower top reflectivity,0.990025,0.999,0.998,0.98705690505,1.2943094950000011,1.0131128153643223,1.3112815364322294,1.0
